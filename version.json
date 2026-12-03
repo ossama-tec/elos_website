@@ -1,7 +1,7 @@
 {
-  "latest": "4.1.2",
+  "latest": "4.2.0",
   "minSupported": "3.1.0",
-  "downloadUrl": "https://elos-downloads.ossama3abss.workers.dev/v4.1.2/ELOS-Accounting-V4-4.1.2-Setup.zip",
-  "notes": "ملاحظة على الفاتورة، عدد دورات الشحن لأجهزة أبل المستعملة، سعر البيع التلقائي بنسبة الربح، تصدير Excel من المخازن، مرتجع من مبيعات قطع الغيار، الراتب الأسبوعي، ضمان الصيانة وسبب عدم الإصلاح في الواتساب، تقرير يومي بتفاصيل الأجهزة والأسماء، فاتورة المشتريات PDF للمورد على الواتساب، والجرد بالباركود وبحث المخازن من تطبيق الموبايل.",
-  "sig": "ftuN7sKSSpSDVfyEyKMeQuLDMZEBYrOPuT22Vxe7W1kvkPuVHx4vey/0uKYj6m90dS44mW7jRbPpvMr4OGyPAA=="
+  "downloadUrl": "https://elos-downloads.ossama3abss.workers.dev/v4.2.0/ELOS-Accounting-V4-4.2.0-Setup.zip",
+  "notes": "تقفيل يومية التحويلات وتقريرها والسحب والسداد الآجل، صفحة المديونيات وتذكير العملاء على الواتساب بكشف الحساب، النواقص وطلبات التوريد للموردين، مكان الصنف في المحل، صور بطاقة البائع مع شراء الأجهزة، مرتجع تالف يدخل الهالك، تقرير الصيانة اليومي والدفع لمورد من اليومية وخصم القطعة التالفة على الفني، التقرير الشهري والهالك في التقرير اليومي، وتصدير عمولات الفنيين والبائعين Excel.",
+  "sig": "N0jHeZRk4+jeSrkaVjUjx26+yyEqYEjMAOMZNlLubpxeWSVoGaNEGlFcKeq7rEGg9OBPi69hSCmlX1yKEXTHDQ=="
 }
