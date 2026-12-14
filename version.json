@@ -1,7 +1,7 @@
 {
-  "latest": "4.2.0",
+  "latest": "4.3.1",
   "minSupported": "3.1.0",
-  "downloadUrl": "https://elos-downloads.ossama3abss.workers.dev/v4.2.0/ELOS-Accounting-V4-4.2.0-Setup.zip",
-  "notes": "تقفيل يومية التحويلات وتقريرها والسحب والسداد الآجل، صفحة المديونيات وتذكير العملاء على الواتساب بكشف الحساب، النواقص وطلبات التوريد للموردين، مكان الصنف في المحل، صور بطاقة البائع مع شراء الأجهزة، مرتجع تالف يدخل الهالك، تقرير الصيانة اليومي والدفع لمورد من اليومية وخصم القطعة التالفة على الفني، التقرير الشهري والهالك في التقرير اليومي، وتصدير عمولات الفنيين والبائعين Excel.",
-  "sig": "N0jHeZRk4+jeSrkaVjUjx26+yyEqYEjMAOMZNlLubpxeWSVoGaNEGlFcKeq7rEGg9OBPi69hSCmlX1yKEXTHDQ=="
+  "downloadUrl": "https://elos-downloads.ossama3abss.workers.dev/v4.3.1/ELOS-Accounting-V4-4.3.1-Setup.zip",
+  "notes": "صيانة فورية بفاتورتها، مرتجع مجمّع لعميل واحد برسالة واتساب واحدة، إشعار واتساب بالدفعة والمتبقي بعد التحصيل، تقرير التحويلات لمدة، أرشفة قطع الغيار، وتظبيط المودالات والمخازن على الخط الكبير، وإصلاحات في الصيانة والمزامنة ونقطة البيع.",
+  "sig": "XTpRbf2308Q2CpvCnfr1hALXr3Bqnu9CLB0r95OE6c+omiY7o2mSzeXI6dsjJb4UpPrz5gSeCVs49aPNzyo1Aw=="
 }
