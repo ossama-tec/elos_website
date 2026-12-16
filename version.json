@@ -1,7 +1,7 @@
 {
-  "latest": "4.3.1",
+  "latest": "4.3.2",
   "minSupported": "3.1.0",
-  "downloadUrl": "https://elos-downloads.ossama3abss.workers.dev/v4.3.1/ELOS-Accounting-V4-4.3.1-Setup.zip",
-  "notes": "صيانة فورية بفاتورتها، مرتجع مجمّع لعميل واحد برسالة واتساب واحدة، إشعار واتساب بالدفعة والمتبقي بعد التحصيل، تقرير التحويلات لمدة، أرشفة قطع الغيار، وتظبيط المودالات والمخازن على الخط الكبير، وإصلاحات في الصيانة والمزامنة ونقطة البيع.",
-  "sig": "XTpRbf2308Q2CpvCnfr1hALXr3Bqnu9CLB0r95OE6c+omiY7o2mSzeXI6dsjJb4UpPrz5gSeCVs49aPNzyo1Aw=="
+  "downloadUrl": "https://elos-downloads.ossama3abss.workers.dev/v4.3.2/ELOS-Accounting-V4-4.3.2-Setup.zip",
+  "notes": "مكان الصنف على كروت نقطة البيع، عدد دورات الشحن لأجهزة الآيفون في ستور المحل، وإصلاحات: الإيموجي في رسايل الواتساب، لينك متابعة الصيانة، الرام مع أجهزة الآيفون، وتصدير Excel في المخازن.",
+  "sig": "qBhWUpdKjPZ603GRodRLV2yOylEfQ4/wFH/RLpDOELDS0Hvuoc1gKi4JHdyWTBrH5V2I0CJFP3iJD3eJHXNPDQ=="
 }
