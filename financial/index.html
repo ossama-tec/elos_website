@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <!-- 🔒 الرابط سري (التوكن في الـhash): مفيش analytics ولا pixel ولا main.js هنا، والـCSP مانع أي طلب غير الـproxy -->
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://crm.elos-system.com; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#f6f2ea">
+  <title>القوائم المالية — ELOS</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/favicon.png">
+  <link rel="preload" href="../fonts/tajawal-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* هوية «ورق وحبر» — صفحة مستقلة عن css/style.css زي track/ */
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/tajawal-400-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 400; font-display: swap; src: url(../fonts/tajawal-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/tajawal-700-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    @font-face { font-family: 'Tajawal'; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/tajawal-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Alexandria'; font-style: normal; font-weight: 500 900; font-display: swap; src: url(../fonts/alexandria-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+    :root {
+      --bg: #f6f2ea; --card: #ffffff; --card-2: #f6f2ea; --line: #d5cdbd;
+      --ink: #14202b; --ink-soft: #33434f; --mute: #586772;
+      --teal: #0b7f72; --teal-deep: #075e55; --marker: #ffd95a;
+      --green: #0f6b38; --green-soft: #dcf3e4;
+      --amber: #7a4d00; --amber-soft: #fff0c2;
+      --red: #b42318;
+      --display: 'Alexandria', 'Tajawal', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); }
+    body {
+      color: var(--ink); font-family: 'Tajawal', system-ui, sans-serif; line-height: 1.6;
+      padding: 18px 12px 40px; min-height: 100vh;
+      background: var(--bg) linear-gradient(to bottom, transparent calc(100% - 1px), rgba(20, 32, 43, 0.06) 0) 0 0 / 100% 38px;
+    }
+    .hidden { display: none !important; }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 16px; font-size: 14px; font-weight: 700; }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .card { background: var(--card); border: 1.5px solid var(--ink); border-radius: 12px; box-shadow: -5px 5px 0 var(--teal); padding: 16px 14px; margin-bottom: 18px; }
+
+    .msg { text-align: center; padding: 22px 6px 14px; }
+    .msg .big { display: inline-grid; place-items: center; width: 58px; height: 58px; margin-bottom: 14px; font-size: 30px; font-weight: 700; background: var(--marker); border: 1.5px solid var(--ink); border-radius: 10px; box-shadow: -3px 3px 0 var(--ink); }
+    .msg h2 { font-family: var(--display); font-weight: 800; font-size: 20px; margin-bottom: 8px; }
+    .msg p { color: var(--mute); font-size: 15px; line-height: 1.8; }
+    .spinner { width: 34px; height: 34px; border: 3px solid var(--line); border-top-color: var(--teal); border-radius: 50%; margin: 0 auto 12px; animation: spin .9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    button { font-family: inherit; cursor: pointer; color: var(--ink); }
+    .btn { display: block; width: 100%; max-width: 320px; margin: 16px auto 0; padding: 12px; font-size: 15px; font-weight: 700; background: var(--card); border: 1.5px solid var(--ink); border-radius: 8px; box-shadow: -3px 3px 0 var(--ink); }
+    .btn:active { transform: translate(-2px, 2px); box-shadow: -1px 1px 0 var(--ink); }
+
+    .head { text-align: center; }
+    .head h1 { font-family: var(--display); font-size: 21px; font-weight: 800; line-height: 1.5; overflow-wrap: anywhere; }
+    .head .title { font-weight: 700; color: var(--teal-deep); }
+    .head .sub { color: var(--mute); font-size: 13px; margin-top: 2px; }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+    .chips span { font-size: 12px; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 99px; padding: 1px 10px; background: var(--card-2); }
+    .chips span.open { background: var(--amber-soft); }
+
+    .sums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .sum { background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; padding: 10px; min-width: 0; }
+    .sum .k { display: block; font-size: 12px; color: var(--ink-soft); }
+    .sum .v { display: block; font-family: var(--display); font-size: 17px; font-weight: 800; overflow-wrap: anywhere; }
+    .sum.good .v { color: var(--green); } .sum.bad .v { color: var(--red); }
+    .balance { border: 1.5px solid var(--ink); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-weight: 700; text-align: center; }
+    .balance.ok { background: var(--green-soft); color: var(--green); }
+    .balance.bad { background: var(--amber-soft); color: var(--amber); }
+    .balance div { font-size: 13px; }
+    .warns h2 { font-family: var(--display); font-size: 15px; margin-bottom: 6px; }
+    .warns ul { padding-inline-start: 18px; font-size: 14px; color: var(--ink-soft); line-height: 1.8; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tabs button { flex: 1 1 auto; padding: 8px 10px; font-size: 14px; font-weight: 700; background: var(--card); border: 1.5px solid var(--ink); border-radius: 8px; }
+    .tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+    .sec { display: none; } .sec.active { display: block; }
+    .sec h2 { font-family: var(--display); font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    .basis { font-size: 14px; line-height: 1.9; color: var(--ink-soft); }
+
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 7px 4px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+    td + td, thead th + th { text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    thead th { font-size: 12px; color: var(--mute); border-bottom: 1.5px solid var(--ink); }
+    tr.sec-head th { background: var(--card-2); font-size: 13px; }
+    tr.part td { color: var(--mute); font-size: 13px; }
+    tr.part td:first-child { padding-inline-start: 18px; }
+    tr.tot td { font-weight: 700; }
+    tr.grand td { font-weight: 700; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); background: var(--amber-soft); }
+    .na { color: var(--mute); font-size: 12px; }
+    .tag { font-size: 10px; border: 1px solid var(--amber); color: var(--amber); border-radius: 99px; padding: 0 5px; white-space: nowrap; }
+
+    .note, .foot { text-align: center; color: var(--mute); font-size: 12px; }
+    .note { margin: 4px 0 8px; }
+    .foot { margin-top: 24px; }
+    .foot a { color: var(--teal-deep); font-weight: 700; text-decoration: none; }
+
+    @media screen and (max-width: 560px) {
+      table { font-size: 13px; }
+      /* حقوق الملكية ٣ أعمدة أرقام: على الموبايل كل بند سطر وتحته التلات أرقام */
+      table.equity thead { display: none; }
+      table.equity, table.equity tbody { display: block; }
+      table.equity tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 6px; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+      table.equity td { display: block; border: 0; padding: 0; background: none; white-space: normal; text-align: right; overflow-wrap: anywhere; }
+      table.equity td:first-child { grid-column: 1 / -1; font-weight: 700; }
+      table.equity td + td::before { content: attr(data-label); display: block; font-size: 11px; font-weight: 400; color: var(--mute); }
+      table.equity tr.grand { background: var(--amber-soft); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+    }
+    @media (min-width: 561px) {
+      .card { padding: 22px 24px; }
+      .sums { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media print {
+      /* 🔒 رأس وتذييل المتصفح بيطبعوا الرابط السري: هوامش @page فوق وتحت صفر مابتسيبلهمش مكان.
+         المسافة فوق وتحت كل صفحة جاية من .gap-top/.gap-bottom (header/footer group بيتكرروا في كل صفحة) */
+      @page { size: A4; margin: 0 12mm; }
+      .sheet { display: table; width: 100%; table-layout: fixed; }
+      .gap-top { display: table-header-group; break-inside: avoid; }
+      .gap-bottom { display: table-footer-group; break-inside: avoid; }
+      .gap-top::before, .gap-bottom::before { content: ''; display: block; height: 12mm; }
+      html, body { background: #fff; padding: 0; min-height: 0; }
+      .wrap { max-width: none; padding: 0 1px; }
+      .brand, .tabs, .btn { display: none; }
+      .card { border: 0; box-shadow: none; border-radius: 0; padding: 0; margin-bottom: 14px; }
+      .sec { display: block; margin-top: 16px; }
+      .sec h2 { break-after: avoid; }
+      tr, .sum, .balance { break-inside: avoid; }
+      .sums { grid-template-columns: repeat(4, 1fr); }
+      .scroll { overflow: visible; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+  <div class="gap-top" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="brand"><img src="../assets/favicon.png" alt="ELOS"><span>القوائم المالية</span></div>
+
+    <div class="card" id="loading" role="status">
+      <div class="msg"><div class="spinner"></div><p>جاري تحميل القوائم المالية…</p></div>
+    </div>
+
+    <div class="card hidden" id="error" role="alert">
+      <div class="msg">
+        <div class="big">؟</div>
+        <h2 id="errTitle"></h2>
+        <p id="errBody"></p>
+        <button type="button" class="btn hidden" id="retry">إعادة المحاولة</button>
+      </div>
+    </div>
+
+    <main class="hidden" id="result">
+      <div class="card head">
+        <h1 id="shopName"></h1>
+        <div class="title">القوائم المالية</div>
+        <div class="sub" id="periodLine"></div>
+        <div class="sub" id="asOfLine"></div>
+        <div class="sub" id="publishedLine"></div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="sums" id="sums"></div>
+      <div class="balance" id="balance"></div>
+      <div class="card warns hidden" id="warns"><h2 id="warnsTitle"></h2><ul id="warnList"></ul></div>
+      <div class="card">
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <div id="sections"></div>
+      </div>
+      <button type="button" class="btn" id="print">طباعة / حفظ PDF</button>
+    </main>
+
+    <p class="note hidden" id="note">الأرقام دي من نشر صاحب المحل عبر برنامج ELOS، وهي نسخة من وقت النشر.</p>
+    <div class="foot">مقدمة من <a href="https://elos-system.com/" rel="noreferrer">ELOS</a> لمحلات الموبايلات</div>
+  </div>
+  <div class="gap-bottom" aria-hidden="true"></div>
+  </div>
+
+  <script>
+    // ⚙️ راوت عام على proxy المزامنة. التسميات والترتيب زي شاشة «القوائم المالية» في البرنامج
+    // (elos-accounting/renderer/js/financial-statements-view.js). مفيش أي رقم بيتحسب هنا.
+    // 🔒 كل نص جاي من السيرفر بيتحط بـtextContent بس.
+    (function () {
+      'use strict';
+      var API = 'https://crm.elos-system.com/proxy/financial/view?t=';
+      var TOKEN_RE = /^[A-Za-z0-9_-]{32}$/;
+      var TAG = { estimated: 'تقديري', manual: 'إدخال يدوي' };
+      var seq = 0, decimals = 2, TITLE = document.title;
+
+      function $(id) { return document.getElementById(id); }
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text !== undefined && text !== null) n.textContent = text;
+        return n;
+      }
+      function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+      function show(id) {
+        ['loading', 'error', 'result'].forEach(function (x) { $(x).classList.toggle('hidden', x !== id); });
+        $('note').classList.toggle('hidden', id !== 'result');
+      }
+
+      // null = «غير متاح» مش صفر
+      function missing(v) { return v === null || v === undefined || v === '' || !isFinite(Number(v)); }
+      function money(v) {
+        if (missing(v)) return 'غير متاح';
+        var n = Number(v);
+        var s = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+        return (n < 0 && /[1-9]/.test(s) ? '-' : '') + s;
+      }
+      function num(v) {
+        if (missing(v)) return el('span', 'na', 'غير متاح');
+        var b = el('bdi', '', money(v)); b.dir = 'ltr'; return b;
+      }
+      function day(s) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+        return m ? m[3] + '/' + m[2] + '/' + m[1] : String(s || '');
+      }
+      function stamp(s) {
+        var d = new Date(s);
+        if (!s || isNaN(d)) return '';
+        return d.toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }) +
+          ' — ' + d.toLocaleTimeString('ar-EG-u-nu-latn', { hour: 'numeric', minute: '2-digit' });
+      }
+
+      // ── الجداول ──
+      function table(heads, cls) {
+        var t = el('table', cls), tr = el('tr'), body = el('tbody');
+        heads.forEach(function (h) { add(tr, el('th', '', h)); });
+        add(t, add(el('thead'), tr), body);
+        return { node: add(el('div', 'scroll'), t), body: body, heads: heads };
+      }
+      function row(t, label, values, cls, tag) {
+        var tr = el('tr', cls), first = el('td', '', label);
+        if (tag) add(first, document.createTextNode(' '), el('span', 'tag', tag));
+        add(tr, first);
+        values.forEach(function (v, i) {
+          var td = add(el('td'), num(v));
+          td.setAttribute('data-label', t.heads[i + 1]);
+          add(tr, td);
+        });
+        add(t.body, tr);
+      }
+      function group(t, title) {
+        var th = el('th', '', title); th.colSpan = t.heads.length;
+        add(t.body, add(el('tr', 'sec-head'), th));
+      }
+      // صف من غير أي حركة في السنتين بيتشال (الإجماليات بتفضل)
+      function isEmpty(x) { return !missing(x.amount) && Number(x.amount) === 0 && !missing(x.prior) && Number(x.prior) === 0; }
+      function line(t, x, cls) {
+        if (!x || (!cls && isEmpty(x))) return;
+        row(t, x.label, [x.amount, x.prior], cls, Object.prototype.hasOwnProperty.call(TAG, x.quality) ? TAG[x.quality] : '');
+        (x.components || []).forEach(function (c) { if (!isEmpty(c)) row(t, c.label, [c.amount, c.prior], 'part'); });
+      }
+      function lines(t, list) { list.forEach(function (x) { line(t, x); }); }
+      function total(t, label, x, cls) { row(t, label, [x.amount, x.prior], cls || 'tot'); }
+      function twoYears(r) { return table(['البيان', day(r.period.as_of), 'السنة اللي قبلها']); }
+
+      function balanceSheet(r) {
+        var b = r.balance_sheet, t = twoYears(r);
+        group(t, 'أصول متداولة'); lines(t, b.current_assets); total(t, 'إجمالي الأصول المتداولة', b.total_current_assets);
+        group(t, 'أصول ثابتة وغير متداولة'); lines(t, b.non_current_assets); total(t, 'إجمالي الأصول غير المتداولة', b.total_non_current_assets);
+        total(t, 'إجمالي الأصول (اللي المحل يملكه)', b.total_assets, 'grand');
+        group(t, 'الالتزامات (اللي على المحل)'); lines(t, b.liabilities); total(t, 'إجمالي الالتزامات', b.total_liabilities);
+        group(t, 'حقوق الملكية (صافي حق صاحب المحل)'); lines(t, b.equity); total(t, 'إجمالي حقوق الملكية', b.total_equity);
+        total(t, 'الالتزامات + حقوق الملكية', b.total_liabilities_and_equity, 'grand');
+        return t.node;
+      }
+      function incomeStatement(r) {
+        var i = r.income_statement, t = twoYears(r);
+        group(t, 'الإيرادات'); lines(t, i.revenue); line(t, i.total_revenue, 'tot');
+        line(t, i.cost_of_sales); line(t, i.gross_profit, 'tot');
+        line(t, i.operating_expenses); line(t, i.damaged_losses);
+        if (Number(i.depreciation && i.depreciation.amount) > 0) line(t, i.depreciation);
+        line(t, i.net_profit, 'grand');
+        return t.node;
+      }
+      function equityStatement(r) {
+        var e = r.equity_statement, t = table(['البيان', 'رأس المال', 'الأرباح المحتجزة', 'الإجمالي'], 'equity');
+        function tr(x, cls) { row(t, x.label, [x.capital, x.retained_earnings, x.total], cls); }
+        tr(e.opening, 'tot');
+        e.movements.forEach(function (x) { if (missing(x.total) || Number(x.capital) !== 0 || Number(x.retained_earnings) !== 0) tr(x); });
+        tr(e.closing, 'grand');
+        return t.node;
+      }
+      function cashFlow(r) {
+        var f = r.cash_flow, t = table(['البيان', 'المبلغ']);
+        function part(title, list, sum, sumLabel) {
+          group(t, title);
+          list.forEach(function (x) { if (missing(x.amount) || Number(x.amount) !== 0) row(t, x.label, [x.amount]); });
+          row(t, sumLabel, [sum], 'tot');
+        }
+        part('من التشغيل', f.operating, f.total_operating, 'صافي النقدية من التشغيل');
+        part('من الاستثمار (أصول ومصروفات تأسيس)', f.investing, f.total_investing, 'صافي النقدية من الاستثمار');
+        part('من التمويل (رأس مال وقروض ومسحوبات)', f.financing, f.total_financing, 'صافي النقدية من التمويل');
+        row(t, 'التغيّر في النقدية', [f.net_change], 'tot');
+        row(t, 'النقدية أول السنة', [f.opening_cash]);
+        row(t, 'النقدية آخر السنة', [f.closing_cash], 'grand');
+        if (missing(f.unreconciled) || Number(f.unreconciled) !== 0) row(t, 'فرق غير مفسّر', [f.unreconciled]);
+        return t.node;
+      }
+      function notes(r) { return el('p', 'basis', r.basis); }
+
+      var SECTIONS = [
+        ['balance', 'المركز المالي', balanceSheet],
+        ['income', 'قائمة الدخل', incomeStatement],
+        ['equity', 'حقوق الملكية', equityStatement],
+        ['cash', 'التدفقات النقدية', cashFlow],
+        ['notes', 'الإيضاحات', notes]
+      ];
+
+      function openTab(key) {
+        SECTIONS.forEach(function (s) {
+          $('tab-' + s[0]).setAttribute('aria-selected', String(s[0] === key));
+          $('sec-' + s[0]).classList.toggle('active', s[0] === key);
+        });
+      }
+
+      function render(d) {
+        var r = d.report, p = r.period, b = r.balance_sheet, c = r.balance_check;
+        decimals = r.money_decimals === 3 ? 3 : 2;
+
+        $('shopName').textContent = d.shop_name || 'المحل';
+        document.title = 'القوائم المالية — ' + (d.shop_name || 'ELOS');
+        $('periodLine').textContent = 'الفترة من ' + day(p.from) + ' إلى ' + day(p.to);
+        $('asOfLine').textContent = 'الأرقام لحد ' + day(p.as_of) + ' · المبالغ بـ ' + r.currency;
+        var published = stamp(d.published_at);
+        $('publishedLine').textContent = published ? 'تاريخ النشر: ' + published : '';
+        $('chips').textContent = '';
+        add($('chips'),
+          el('span', p.final ? '' : 'open', p.final ? 'فترة منتهية' : 'الفترة لسه ماخلصتش'),
+          el('span', '', r.all_branches ? 'المحل كله' : 'فرع واحد'));
+
+        var net = r.income_statement.net_profit.amount;
+        $('sums').textContent = '';
+        [[Number(net) < 0 ? 'خسارة السنة' : 'صافي ربح السنة', net, Number(net) < 0 ? 'bad' : 'good'],
+          ['اللي المحل يملكه', b.total_assets.amount],
+          ['اللي على المحل', b.total_liabilities.amount],
+          ['صافي حق صاحب المحل', b.total_equity.amount]].forEach(function (x) {
+          add($('sums'), add(el('div', 'sum ' + (x[2] || '')), el('span', 'k', x[0]), add(el('span', 'v'), num(x[1]))));
+        });
+
+        var box = $('balance');
+        box.className = 'balance ' + (c.balanced ? 'ok' : 'bad');
+        box.textContent = c.balanced ? 'الميزانية متزنة' : 'الميزانية مش متزنة — فيه فرق ' + money(c.difference);
+        if (c.prior && !c.prior.balanced) add(box, el('div', '', 'عمود السنة اللي قبلها مش متزن — فيه فرق ' + money(c.prior.difference)));
+
+        // «مش متزنة» ليها صندوقها فوق
+        var warnings = (r.warnings || []).filter(function (w) { return w.code !== 'not_balanced'; });
+        $('warns').classList.toggle('hidden', !warnings.length);
+        $('warnsTitle').textContent = 'تنبيهات (' + warnings.length + ')';
+        $('warnList').textContent = '';
+        warnings.forEach(function (w) { add($('warnList'), el('li', '', String(w.message || '').replace(/«estimated»/g, '«تقديري»'))); });
+
+        $('tabs').textContent = ''; $('sections').textContent = '';
+        SECTIONS.forEach(function (s) {
+          var btn = el('button', '', s[1]);
+          btn.type = 'button'; btn.id = 'tab-' + s[0]; btn.setAttribute('role', 'tab');
+          btn.onclick = function () { openTab(s[0]); };
+          add($('tabs'), btn);
+          var sec = el('section', 'sec'); sec.id = 'sec-' + s[0];
+          add($('sections'), add(sec, el('h2', '', s[1]), s[2](r)));
+        });
+        openTab('balance');
+        show('result');
+      }
+
+      function fail(title, body, retry) {
+        document.title = TITLE;
+        $('errTitle').textContent = title;
+        $('errBody').textContent = body;
+        $('retry').classList.toggle('hidden', !retry);
+        show('error');
+      }
+
+      // التوكن من الـhash بس، وما بيتبعتش لأي حتة غير الطلب ده
+      function load() {
+        var mine = ++seq;
+        var m = /^#t=(.*)$/.exec(location.hash);
+        var token = m ? m[1] : '';
+        if (!token) return fail('الرابط ناقص', 'صوّر كود الـQR من جديد، أو اطلب الرابط كامل من صاحب المحل.');
+        if (!TOKEN_RE.test(token)) return fail('شكل الرابط مش صحيح', 'اتأكد إنك فتحت الرابط كامل من غير نقص، أو صوّر كود الـQR من جديد.');
+        show('loading');
+
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = ctrl && setTimeout(function () { ctrl.abort(); }, 20000);
+        var options = { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' };
+        if (ctrl) options.signal = ctrl.signal;
+
+        fetch(API + token, options)
+          .then(function (res) {
+            // الحالة من كود الرد حتى لو الجسم مش JSON
+            return res.json().catch(function () { return null; }).then(function (body) {
+              if (mine !== seq) return;
+              if (res.status === 404 && body && body.error === 'not_found') return fail('الرابط ده مش شغال', 'الرابط غلط أو صاحب المحل لغاه. اطلب منه رابط جديد.');
+              if (res.status === 410) return fail('الرابط موقوف مؤقتًا', 'ارجع لصاحب المحل. نفس الرابط هيرجع يشتغل لوحده أول ما يتفعّل من عنده.', true);
+              if (res.status === 429) return fail('محاولات كتير', 'استنى دقيقة وجرّب تاني.', true);
+              if (!res.ok || !body || body.ok !== true || !body.report || body.report.v !== 1) {
+                return fail('ماقدرناش نعرض القوائم', 'في مشكلة مؤقتة في الخدمة. جرّب تاني بعد شوية.', true);
+              }
+              try { render(body); } catch (e) { fail('ماقدرناش نعرض القوائم', 'البيانات المنشورة فيها مشكلة. اطلب من صاحب المحل ينشرها من جديد.', true); }
+            });
+          })
+          .catch(function () { if (mine === seq) fail('مفيش اتصال', 'اتأكد من الإنترنت وجرّب تاني.', true); })
+          .then(function () { if (timer) clearTimeout(timer); });
+      }
+
+      $('retry').onclick = load;
+      $('print').onclick = function () { window.print(); };
+      window.addEventListener('hashchange', load);
+      load();
+    })();
+  </script>
+</body>
+</html>
