@@ -276,7 +276,7 @@
         group(t, 'الإيرادات'); lines(t, i.revenue); line(t, i.total_revenue, 'tot');
         line(t, i.cost_of_sales); line(t, i.gross_profit, 'tot');
         line(t, i.operating_expenses); line(t, i.damaged_losses);
-        if (Number(i.depreciation && i.depreciation.amount) > 0) line(t, i.depreciation);
+        if (i.depreciation && (Number(i.depreciation.amount) > 0 || Number(i.depreciation.prior) > 0)) line(t, i.depreciation);
         line(t, i.net_profit, 'grand');
         return t.node;
       }
