@@ -232,13 +232,15 @@
         add(t, add(el('thead'), tr), body);
         return { node: add(el('div', 'scroll'), t), body: body, heads: heads };
       }
-      function row(t, label, values, cls, tag) {
+      function row(t, label, values, cls, tag, priorTag) {
         var tr = el('tr', cls), first = el('td', '', label);
         if (tag) add(first, document.createTextNode(' '), el('span', 'tag', tag));
         add(tr, first);
         values.forEach(function (v, i) {
           var td = add(el('td'), num(v));
           td.setAttribute('data-label', t.heads[i + 1]);
+          // جودة رقم السنة اللي قبلها لما تختلف عن الحالي، تحت الرقم
+          if (i === 1 && priorTag) add(td, add(el('div'), el('span', 'tag', priorTag)));
           add(tr, td);
         });
         add(t.body, tr);
@@ -249,9 +251,10 @@
       }
       // صف من غير أي حركة في السنتين بيتشال (الإجماليات بتفضل)
       function isEmpty(x) { return !missing(x.amount) && Number(x.amount) === 0 && !missing(x.prior) && Number(x.prior) === 0; }
+      function tagOf(q) { return Object.prototype.hasOwnProperty.call(TAG, q) ? TAG[q] : ''; }
       function line(t, x, cls) {
         if (!x || (!cls && isEmpty(x))) return;
-        row(t, x.label, [x.amount, x.prior], cls, Object.prototype.hasOwnProperty.call(TAG, x.quality) ? TAG[x.quality] : '');
+        row(t, x.label, [x.amount, x.prior], cls, tagOf(x.quality), x.prior_quality !== x.quality ? tagOf(x.prior_quality) : '');
         (x.components || []).forEach(function (c) { if (!isEmpty(c)) row(t, c.label, [c.amount, c.prior], 'part'); });
       }
       function lines(t, list) { list.forEach(function (x) { line(t, x); }); }
