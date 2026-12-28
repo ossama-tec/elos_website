@@ -1,7 +1,7 @@
 {
-  "latest": "4.3.2",
+  "latest": "4.4.0",
   "minSupported": "3.1.0",
-  "downloadUrl": "https://elos-downloads.ossama3abss.workers.dev/v4.3.2/ELOS-Accounting-V4-4.3.2-Setup.zip",
-  "notes": "مكان الصنف على كروت نقطة البيع، عدد دورات الشحن لأجهزة الآيفون في ستور المحل، وإصلاحات: الإيموجي في رسايل الواتساب، لينك متابعة الصيانة، الرام مع أجهزة الآيفون، وتصدير Excel في المخازن.",
-  "sig": "qBhWUpdKjPZ603GRodRLV2yOylEfQ4/wFH/RLpDOELDS0Hvuoc1gKi4JHdyWTBrH5V2I0CJFP3iJD3eJHXNPDQ=="
+  "downloadUrl": "https://elos-downloads.ossama3abss.workers.dev/v4.4.0/ELOS-Accounting-V4-4.4.0-Setup.zip",
+  "notes": "صفحة تحويلات جديدة بالمبلغ وEnter، صفحة صيانة أخف مع تحذير البلاك ليست ونتيجة الفحص للعميل، شاشة القوائم المالية، عملاء الجملة، زرار «دفع لمورد» ونقاط الولاء على الفواتير في نقطة البيع، جداول التقارير بقت تعرض كل العمليات، وإصلاحات كتير في تقفيل الشفت والخزنة والمحافظ والمرتجع الآجل والحذف والأقساط والطباعة.",
+  "sig": "9C8Y3IP1JZ1SYf/UfCIaMx2CZ1mJpTEb0g9pwFXdjzveXul2X+KhndOcGdOmJmevKnl+zrSQBFdaJSOB+NJyDg=="
 }
