@@ -1,7 +1,7 @@
 {
   "latest": "4.4.0",
   "minSupported": "3.1.0",
-  "downloadUrl": "https://elos-downloads.ossama3abss.workers.dev/v4.4.0/ELOS-Accounting-V4-4.4.0-Setup.zip",
+  "downloadUrl": "https://elos-system.com/download",
   "notes": "صفحة تحويلات جديدة بالمبلغ وEnter، صفحة صيانة أخف مع تحذير البلاك ليست ونتيجة الفحص للعميل، شاشة القوائم المالية، عملاء الجملة، زرار «دفع لمورد» ونقاط الولاء على الفواتير في نقطة البيع، جداول التقارير بقت تعرض كل العمليات، وإصلاحات كتير في تقفيل الشفت والخزنة والمحافظ والمرتجع الآجل والحذف والأقساط والطباعة.",
-  "sig": "9C8Y3IP1JZ1SYf/UfCIaMx2CZ1mJpTEb0g9pwFXdjzveXul2X+KhndOcGdOmJmevKnl+zrSQBFdaJSOB+NJyDg=="
+  "sig": "z0EAqLT784A1uqRqexJ/xHrGOB3mCPAJ+Lx/nrApwQdDT4fYejSN4Px2oPR0lPd/WamkpPCn504B0ykTnVCLDA=="
 }
