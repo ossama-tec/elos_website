@@ -95,6 +95,9 @@
     .warranty .w-val { font-size: 15px; font-weight: 700; color: var(--green); }
     .warranty .w-sub { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
     .warranty.expired { background: var(--card-2); border-color: var(--line); }
+    .diagnosis { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--card-2); border: 1.5px solid var(--ink); }
+    .diagnosis .d-lbl { font-size: 12px; color: var(--ink-soft); margin-bottom: 4px; }
+    .diagnosis .d-val { font-size: 15px; font-weight: 700; white-space: pre-wrap; overflow-wrap: anywhere; }
     .warranty.expired .w-val, .warranty.expired .w-ico { color: var(--ink-soft); }
 
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
@@ -139,6 +142,12 @@
         <div class="lbl" data-sew="حالة ماكينتك دلوقتي">حالة جهازك دلوقتي</div>
         <div class="val" id="statusVal">—</div>
         <div class="hint" id="statusHint"></div>
+      </div>
+
+      <!-- 🔍 نتيجة الفحص — المحل بيكتبها بعد ما يفحص الجهاز -->
+      <div class="diagnosis hidden" id="diagnosis">
+        <div class="d-lbl">نتيجة الفحص</div>
+        <div class="d-val" id="diagnosisVal"></div>
       </div>
 
       <div class="rows">
@@ -273,6 +282,9 @@
           : 'الضمان انتهى';
         $('warrantySub').textContent = (d.warranty.days ? 'ضمان ' + d.warranty.days + ' يوم من التسليم — ' : '') + (left >= 0 ? 'لحد ' : 'في ') + untilTxt;
       } else { w.classList.add('hidden'); }
+      // 🔍 نتيجة الفحص (textContent: النص من المحل مابيتفسّرش HTML)
+      if (d.diagnosis) { $('diagnosisVal').textContent = d.diagnosis; $('diagnosis').classList.remove('hidden'); }
+      else { $('diagnosis').classList.add('hidden'); }
       // ⏸️ الإصلاح متوقف: ظهرت مشكلة جديدة والمحل مستني موافقة العميل
       if (d.hold && d.hold.reason) {
         $('statusHint').textContent = 'ظهرت مشكلة جديدة أثناء الإصلاح: ' + d.hold.reason
